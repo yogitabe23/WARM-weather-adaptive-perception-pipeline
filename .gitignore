@@ -1,0 +1,105 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+# ...but scripts/env/ holds the environment lock and check scripts, not a virtualenv
+!scripts/env/
+
+# Model weights (large binaries - use download.py instead)
+weights/*.pt
+weights/*.pth
+weights/*.onnx
+!weights/.gitkeep
+
+# Datasets (large - use download.py instead)
+data/nuscenes/*
+data/seeing_through_fog/*
+data/carla/*
+data/weather_dataset/*
+!data/*/.gitkeep
+!data/sample_videos/.gitkeep
+
+# Logs and outputs
+logs/*.log*
+outputs/videos/*.mp4
+outputs/frames/*.jpg
+outputs/frames/*.png
+outputs/bev/*.ply
+!logs/.gitkeep
+!outputs/videos/.gitkeep
+!outputs/frames/.gitkeep
+!outputs/bev/.gitkeep
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Large downloaded datasets
+bdd100k_download/
+dawn_download/
+
+# Large model files
+*.pt
+*.pth
+*.onnx
+
+# Large videos
+*.mp4
+*.avi
+*.mov
+
+depth_anything_v2_repo/
+
+# Weather-classifier dataset variants and experiment outputs (rebuild/retrain
+# with the commands in README "Training the Weather Classifier")
+data/weather_dataset_*/
+outputs/weather_runs/*/
+
+# Evaluation outputs. KITTI-derived files (images, predictions, metrics) must
+# never be committed: the dataset is licensed CC BY-NC-SA 3.0.
+outputs/experiments/
+
+# Recorded runs (run.py --record-run / dashboard "Record run"). They can contain
+# outputs derived from licensed data (e.g. KITTI frames), so they stay local.
+outputs/runs/
+
+# Golden regression outputs (scripts/regression/); large and machine-specific.
+outputs/regression/
+
+# Local archives, imported logs and notebook checkpoints
+*.zip
+imported_logs/
+.ipynb_checkpoints/
+
+# Task 5: KITTI tracking data and KITTI-derived evaluation artefacts (CC BY-NC-SA 3.0) -- never commit.
+# The defaults live outside the repository (/workspace/datasets, /workspace/experiments); these
+# entries guard against a --root/--out/--cache path that points inside it.
+data/kitti/
+image_02/
+label_02/
+oxts/
+velodyne/
+experiments/
+kitti_velocity/
+depth_f16.npy
+frames.json.gz
+per_object.csv.gz
+per_frame.csv.gz
+acceptance_test.json
